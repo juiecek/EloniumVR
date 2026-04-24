@@ -1,0 +1,344 @@
+﻿.gallery-section {
+    padding: 150px 0 80px;
+    background-color: #0b0c0e;
+}
+
+.gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 25px;
+}
+
+    .filter-buttons button {
+        background: none;
+        border: none;
+        color: #fff;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.3s;
+        position: relative;
+        padding-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+        .filter-buttons button.active {
+            color: #ff4d4d;
+        }
+
+            .filter-buttons button.active::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 2px;
+                background-color: #ff4d4d;
+            }
+
+/* Новая ровная сетка */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Одинаковая ширина */
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    aspect-ratio: 4 / 3; /* Делает все карточки одинаковой формы */
+    cursor: pointer;
+    background-color: #1a1a1a; /* Цвет заглушки пока грузится фото */
+}
+
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Важно: фото заполняет ячейку не растягиваясь */
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .gallery-item:hover img {
+        transform: scale(1.05);
+        filter: brightness(1.1);
+    }
+
+/* Модальное окно */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+    cursor: zoom-out;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 85%;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: #fff;
+    font-size: 40px;
+    cursor: pointer;
+}
+/* Контейнер-обертка */
+.gallery-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    width: 100%; /* Гарантируем, что не выйдет за пределы */
+    box-sizing: border-box;
+}
+
+/* Сайдбар слева */
+.gallery-sidebar {
+    flex: 0 0 280px; /* Фиксируем ширину реквизитов */
+}
+
+/* Сетка справа — СТРОГО 3 В РЯД */
+.gallery-grid {
+    flex: 1;
+    display: grid;
+    /* Вместо auto-fill используем repeat(3, 1fr) для четкости */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery-item {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Квадратные ячейки */
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: #1a1a1a;
+} 
+
+.info-card {
+    background: rgba(255, 255, 255, 0.03); /* Еле заметный фон как на макете */
+    padding: 25px;
+    border-radius: 4px;
+   
+}
+
+    .info-card h3 {
+        color: #fff;
+        font-size: 18px;
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+    }
+
+    .info-card p {
+        color: #b0b0b0;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 10px;
+    }
+
+.contacts-card strong {
+    color: #fff;
+}
+
+.rating-badge {
+    margin-top: 15px;
+    background: #fff;
+    color: #000;
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+
+
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.4s;
+    }
+
+
+
+.instagram-section {
+    margin-top: 80px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.instagram-title-block {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.insta-link {
+    color: #f5ff00;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.instagram-feed {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.insta-post {
+    position: relative;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+}
+
+    .insta-post img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.3s;
+    }
+
+.insta-hover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 77, 77, 0.5);
+    color:#fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.insta-post:hover .insta-hover {
+    opacity: 1;
+}
+
+.insta-post:hover img {
+    transform: scale(1.1);
+}
+
+/* --- СЕКЦИЯ АДАПТИВА (Добавь в самый конец файла) --- */
+/* --- ПОЛНОСТЬЮ ОБНОВЛЕННЫЙ АДАПТИВ --- */
+@media (max-width: 992px) {
+    .gallery-section {
+        padding-top: 140px !important;
+        padding-bottom: 40px;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    .page-title {
+        /* Добавляем внешний отступ сверху для надежности */
+        margin-top: 20px !important;
+        display: block;
+    }
+    /* Главный фикс: убираем flex-layout, который прятал контент */
+    .gallery-layout {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    .gallery-sidebar {
+        width: 100% !important;
+        flex: none !important; /* Убираем десктопное ограничение ширины */
+        margin-bottom: 40px;
+    }
+
+    .gallery-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+
+    .gallery-item {
+        aspect-ratio: 1 / 1 !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    .instagram-feed {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px;
+    }
+
+    .modal-content {
+        width: 95%;
+        max-height: 75%;
+    }
+}
+
+/* Описываем саму анимацию */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Применяем её к карточкам */
+.gallery-item, .insta-post {
+    opacity: 0; /* Изначально невидимы */
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+    /* Делаем задержку для каждой картинки, чтобы они появлялись по очереди */
+    .gallery-item:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .gallery-item:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .gallery-item:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    .gallery-item:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+
+    .gallery-item:nth-child(5) {
+        animation-delay: 0.5s;
+    }
+
+    .gallery-item:nth-child(6) {
+        animation-delay: 0.6s;
+    }
+    .gallery-item:nth-child(7) {
+        animation-delay: 0.7s;
+    }
+
+    .gallery-item:nth-child(8) {
+        animation-delay: 0.8s;
+    }

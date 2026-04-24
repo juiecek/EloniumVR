@@ -1,0 +1,333 @@
+﻿.about-page {
+    color: #fff;
+    padding-top: 140px; /* Отступ под хедер */
+    padding-bottom: 120px;
+    font-family: 'Inter', sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.page-title {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+    /* Линия под заголовком */
+    .page-title::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 4px;
+        background: #f5ff00;
+        margin-top: 10px;
+    }
+
+/* Первый блок */
+.about-intro {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    margin-bottom: 80px;
+}
+
+.about-text-side {
+    flex: 1;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+    .about-text-side strong {
+        color: #f5ff00;
+    }
+
+.about-image-side {
+    flex: 1;
+}
+
+.about-img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+/* Текст на всю ширину */
+.about-full-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #bbb;
+    margin-bottom: 100px;
+    max-width: 900px;
+}
+
+    .about-full-text p {
+        margin-bottom: 25px;
+    }
+
+.highlight-text {
+    color: #fff;
+    font-weight: 600;
+    font-size: 20px;
+    border-left: 3px solid #f5ff00;
+    padding-left: 20px;
+}
+
+/* Баннер внизу */
+.about-banner {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/banner-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Эффект параллакса */
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.banner-overlay h2 {
+    font-size: 32px;
+    color: #f5ff00;
+    max-width: 800px;
+    padding: 0 20px;
+    text-transform: uppercase;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+
+/* Блок с уникальной игрой */
+.about-feature-block {
+    padding: 80px 0;
+    margin: 60px 0;
+    background: linear-gradient(90deg, rgba(245, 255, 0, 0.05) 0%, transparent 100%);
+    border-left: 4px solid #f5ff00;
+}
+
+.feature-title {
+    font-size: 32px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+    .feature-title span {
+        color: #f5ff00;
+        display: block;
+        font-size: 20px;
+        margin-top: 8px;
+        font-weight: 400;
+    }
+
+/* Карточка с сервисом */
+.info-card {
+    flex: 1;
+    background: #111;
+    padding: 40px;
+    border: 1px solid #333;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+    .info-card:hover {
+        border-color: #f5ff00;
+        box-shadow: 0 0 30px rgba(245, 255, 0, 0.1);
+    }
+
+    /* Текст внутри карточек */
+    .info-card p {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #ccc;
+        margin: 0;
+    }
+
+
+/* Финальный текст перед баннером */
+
+
+.closing-text {
+    font-size: 24px;
+    line-height: 1.5;
+    color: #fff;
+    max-width: 800px;
+    margin: 0 auto 20px;
+}
+
+
+
+/* Эффект для текста в блоке игры */
+.battle-bg {
+    position: relative;
+}
+/* Обертка для сетки */
+.about-grid-wrapper {
+    display: flex;
+    gap: 30px; /* Расстояние между блоками */
+    align-items: stretch; /* Чтобы блоки были одинаковой высоты */
+    margin-bottom: 60px;
+}
+
+    /* Настраиваем ширину блоков внутри сетки */
+    .about-grid-wrapper .about-feature-block,
+    .about-grid-wrapper .info-card {
+        flex: 1; /* Каждый блок занимает 50% ширины */
+        margin: 0; /* Убираем лишние отступы */
+    }
+
+/* Немного подправим отступы внутри блока баттла, чтобы он был в стиле карточки */
+.about-feature-block {
+    padding: 30px;
+    background: rgba(245, 255, 0, 0.03);
+    border-left: 4px solid #f5ff00;
+    border-radius: 0 20px 20px 0;
+}
+
+
+
+/* Стили для финальной надписи */
+.about-closing {
+    text-align: center;
+    padding-top: 40px;
+    border-top: 1px solid #222;
+}
+
+.brand-footer {
+    display: block;
+    margin-top: 15px;
+    font-size: 20px;
+    color: #f5ff00;
+    letter-spacing: 4px;
+    font-weight: 800;
+}
+
+/* Блок с кнопкой (CTA) */
+.about-cta-block {
+    background: #2a2c33;
+    border-radius: 12px;
+    padding: 50px;
+    text-align: center;
+    margin: 80px 0 120px 0;
+    position: relative;
+}
+
+.cta-title {
+    font-size: 32px;
+    color: #f5ff00;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.cta-description {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #fff;
+    max-width: 700px;
+    margin: 0 auto 35px;
+}
+
+/* Кнопка забронировать */
+.cta-button {
+    background-color: #f5ff00;
+    color: #000;
+    padding: 18px 45px;
+    font-size: 18px;
+    font-weight: 800;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+}
+
+    .cta-button:hover {
+       
+        transform: scale(1.05);
+    }
+
+.button-arrow {
+    font-size: 22px;
+    transition: transform 0.3s ease;
+}
+
+.cta-button:hover .button-arrow {
+    transform: translateX(5px);
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .about-cta-block {
+        padding: 30px 20px;
+    }
+
+    .cta-title {
+        font-size: 24px;
+    }
+}
+
+/* =============================================
+   АДАПТИВНАЯ ВЕРСТКА (MEDIA QUERIES)
+   ============================================= */
+
+@media (max-width: 992px) {
+    .about-grid-wrapper {
+        flex-direction: column;
+    }
+
+    .about-feature-block {
+        border-radius: 20px; /* Округляем все углы на мобилке */
+    }
+}
+
+@media (max-width: 768px) {
+    .about-page {
+        padding-top: 140px;
+        padding-bottom: 60px;
+    }
+
+    .about-intro {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .page-title {
+        font-size: 36px;
+    }
+
+    .about-banner {
+        background-attachment: scroll; /* Отключаем параллакс для мобилок */
+        height: 300px;
+    }
+
+    .about-cta-block {
+        padding: 30px 20px;
+    }
+
+    .cta-title {
+        font-size: 24px;
+    }
+
+    .closing-text {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cta-button {
+        width: 100%;
+        justify-content: center;
+        font-size: 16px;
+    }
+}

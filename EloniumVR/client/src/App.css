@@ -1,0 +1,1779 @@
+﻿/* 1. ПОДКЛЮЧЕНИЕ ШРИФТОВ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Unbounded:wght@500&display=swap');
+
+html, body, #root, .App {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Чтобы не было горизонтальной прокрутки */
+}
+
+main {
+    width: 100%;
+}
+
+/* 2. ПЕРЕМЕННЫЕ */
+:root {
+    --bg-dark: #1e1f24; /* Темно-серый из макета */
+    --bg-card: #2a2c33; /* Цвет карточек */
+    --accent-yellow: #f5ff00; /* Ярко-желтый */
+    --text-white: #ffffff;
+    --text-gray: #8e8e8e;
+    --font-main: 'Inter', sans-serif;
+    --font-accent: 'Unbounded', sans-serif;
+}
+
+/* 3. ГЛОБАЛЬНЫЕ СБРОСЫ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #101010;
+    color: var(--text-white);
+    font-family: var(--font-main);
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 4. ТИПОГРАФИКА */
+h1, h2, h3, h4 {
+    font-family: var(--font-accent);
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+/* 5. КНОПКИ */
+.yellow-btn {
+    background-color: var(--accent-yellow);
+    color: #000;
+    border: none;
+    padding: 12px 24px;
+    font-family: var(--font-accent);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+    .yellow-btn:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+    }
+
+/* 6. ШАПКА (Navbar) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 80px; /* Увеличил отступы как в макете */
+    background-color: #1e1f24;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none; /* Убираем подчеркивание, если лого — это ссылка */
+}
+
+.logo-image {
+    height: 80px; /* Отрегулируй высоту под свой макет */
+    width: auto; /* Ширина подстроится автоматически */
+    display: block;
+    object-fit: contain;
+}
+
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+}
+
+    .nav-links a {
+        text-decoration: none;
+        color: var(--text-white);
+        font-family: var(--font-accent);
+        font-size: 13px;
+        letter-spacing: 0.5px;
+        transition: color 0.3s;
+    }
+
+        .nav-links a:hover {
+            color: var(--accent-yellow);
+        }
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+/* Контейнер пункта меню */
+.nav-item-dropdown {
+    position: relative; /* Важно для позиционирования списка */
+    padding-bottom: 10px; /* Чтобы не было "дырки" между ссылкой и меню при движении мышкой */
+}
+
+/* Сам выпадающий список */
+.dropdown-menu {
+    position: absolute;
+    top: 100%; /* Появляется строго под пунктом */
+    left: 0;
+    background-color: #1a1b1e; /* Цвет как в модалке */
+    border: 1px solid #333;
+    border-radius: 8px;
+    list-style: none;
+    padding: 10px 0;
+    min-width: 180px;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: fadeIn 0.2s ease-out;
+}
+
+    /* Элементы списка */
+    .dropdown-menu li a {
+        display: block;
+        padding: 10px 20px;
+        color: #888;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+        .dropdown-menu li a:hover {
+            background-color: #25262b;
+            color: #f5ff00; /* Твой акцентный желтый */
+        }
+
+
+
+/* Анимация появления */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Иконки соцсетей кружками */
+.social-icons {
+    display: flex;
+    gap: 12px;
+}
+
+    .social-icons a {
+        color: white;
+        font-size: 16px;
+        text-decoration: none;
+        border: 1.5px solid rgba(255,255,255,0.8);
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+    }
+
+        .social-icons a:hover {
+            border-color: var(--accent-yellow);
+            color: var(--accent-yellow);
+        }
+
+/* 7. ГЛАВНЫЙ БЛОК (Hero Section) */
+.hero-section {
+    width: 100vw;
+    height: 100vh;
+    margin-left: calc(-50vw + 50%); /* Хайк для центрирования, если родитель сжат */
+    margin-right: calc(-50vw + 50%);
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-overlay {
+    background: rgba(0, 0, 0, 0.75); /* Затемнение поверх картинки */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 1000px;
+}
+
+.hero-title {
+    font-size: 54px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: 2px;
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    color: var(--text-white);
+    margin-bottom: 48px;
+    font-family: var(--font-main);
+    opacity: 0.8;
+}
+
+.main-hero-btn {
+    padding: 16px 48px;
+    font-size: 16px;
+}
+
+/* ОСТАЛЬНЫЕ СТИЛИ (для следующих блоков) */
+.price-tabs {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+.tab {
+    padding: 15px 40px;
+    border: none;
+    background: #2a2a2a;
+    color: white;
+    width: 200px;
+    cursor: pointer;
+}
+
+    .tab.active {
+        background-color: var(--accent-yellow);
+        color: black;
+    }
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 0 80px;
+}
+
+.card {
+    background-color: var(--bg-card);
+    padding: 30px;
+    border-bottom: 3px solid var(--accent-yellow);
+    text-align: center;
+}
+
+/* Стили для секции Услуг */
+.services-section {
+    background-color: #f0f0f0; /* Светлый фон из макета */
+    padding: 80px 0;
+    width: 100%;
+    color: #000; /* Заголовок секции будет черным */
+}
+
+.services-main-title {
+    font-size: 32px;
+    margin-bottom: 40px;
+    padding-left: 20px; /* Выравнивание по сетке */
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 колонки */
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.service-item {
+    background-color: #2a2c33; /* Темный фон карточки */
+    color: #fff;
+    padding: 40px 25px;
+    border-radius: 12px; /* Скругление как в макете */
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+    .service-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .service-item h3 {
+        font-size: 18px;
+        line-height: 1.2;
+        margin-bottom: 15px;
+        font-family: var(--font-accent);
+    }
+
+    .service-item p {
+        font-size: 14px;
+        color: var(--text-gray);
+        text-transform: none; /* Если в макете не капс */
+    }
+
+/* Адаптивность: на планшетах 2 в ряд, на телефонах 1 */
+/*@media (max-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}*/
+
+/* 2. Расстояние между всеми блоками */
+section {
+    margin-bottom: 30px; /* Фиксированный отступ 30px между всеми секциями */
+}
+
+    /* Удаляем отступ у последнего блока, чтобы не было лишней пустоты внизу */
+    section:last-of-type {
+        margin-bottom: 0;
+    }
+
+/* 3. Корректировка контейнера (чтобы контент не прилипал к краям) */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 20px; /* Внутренние отступы для аккуратности */
+}
+
+.events-banner-section {
+    width: 100%;
+    min-height: 300px;
+   
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.events-banner-overlay {
+    background: rgba(0, 0, 0, 0.7); /* Темная плашка поверх фото */
+    width: 100%;
+    height: 100%;
+    padding: 60px 0;
+}
+
+.events-flex-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+.events-content-left {
+    flex: 2;
+}
+
+    .events-content-left h2 {
+        font-size: 36px;
+        margin-bottom: 20px;
+        font-family: var(--font-accent);
+    }
+
+    .events-content-left p {
+        font-size: 14px;
+        color: var(--text-gray);
+        line-height: 1.6;
+        max-width: 900px;
+    }
+
+.events-content-right {
+    flex: 0;
+}
+
+.large-btn {
+    padding: 18px 45px;
+    font-size: 16px;
+    white-space: nowrap; /* Чтобы текст в кнопке не переносился */
+}
+
+/* Адаптив для мобильных */
+/*@media (max-width: 992px) {
+    .events-flex-container {
+        flex-direction: column;
+        text-align: center;
+    }
+}*/
+
+.popular-games-section {
+    padding: 80px 0;
+    background-color: #101010;
+}
+
+.games-scroll-container {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    padding-bottom: 30px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-yellow) transparent;
+}
+
+    /* Стилизация скроллбара для Chrome */
+    .games-scroll-container::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    .games-scroll-container::-webkit-scrollbar-thumb {
+        background: var(--accent-yellow);
+        border-radius: 10px;
+    }
+
+.game-card {
+    width: 300px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    scroll-snap-align: start;
+    text-align: center;
+}
+
+    .game-card:hover {
+        transform: translateY(-10px);
+    }
+
+.game-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1/1; /* Соотношение сторон как на скриншоте */
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    background-color: #2a2c33;
+}
+
+    .game-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+    }
+
+.game-card-overlay {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.tag {
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-family: var(--font-accent);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.game-card-title {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #fff;
+    width: 100%;
+}
+/* 1. Контейнер секции */
+.pricing-section {
+    padding: 100px 0;
+    background-color: #1a1b1e;
+    color: #ffffff;
+}
+
+.section-title {
+    font-family: var(--font-accent);
+    font-size: 36px;
+    text-transform: uppercase;
+    margin-bottom: 50px;
+    text-align: left;
+}
+
+/* 2. Переключатель (TABS) */
+.price-toggle-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px; /* Сохраняем большой отступ до карточек */
+}
+
+.price-toggle {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    border: 1px solid #333;
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 20px 0;
+    background: transparent;
+    color: #ffffff;
+    border: none;
+    font-family: var(--font-accent);
+    font-size: 18px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+}
+
+    .toggle-btn.active {
+        background-color: var(--accent-yellow);
+        color: #000000;
+    }
+
+    .toggle-btn:hover:not(.active) {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+
+/* 3. Сетка карточек */
+.prices-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px; /* Зазор между карточками как на макете */
+    margin-bottom: 30px;
+}
+
+.price-card {
+    background-color: #23252a; /* Темно-серый низ */
+    display: flex;
+    flex-direction: column;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.price-card-header {
+    background-color: #141518; /* Почти черный верх */
+    padding: 30px 15px;
+    text-align: center;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.service-name-label {
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.service-price {
+    font-size: 24px;
+    font-family: var(--font-accent);
+    margin-bottom: 5px;
+}
+
+.service-duration {
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.service-features-list {
+    list-style: none;
+    padding: 30px 15px;
+    margin: 0;
+    flex-grow: 1;
+    text-align: center;
+}
+
+    .service-features-list li {
+        font-size: 12px;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        color: #fff;
+    }
+
+/* 4. Блок МЕРОПРИЯТИЕ */
+.event-promo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 15px;
+    margin-top: 50px; /* Отступ от верхних карточек */
+}
+
+.promo-image-box {
+    border-radius: 4px;
+    overflow: hidden;
+    height: 100%;
+}
+
+    .promo-image-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+.event-main-card {
+    background-color: #23252a;
+    display: flex;
+    flex-direction: column;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.event-card-header {
+    background-color: #141518;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.event-label {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.event-price {
+    font-size: 32px;
+    font-family: var(--font-accent);
+}
+
+.event-features {
+    padding: 40px 20px;
+    list-style: none;
+    text-align: center;
+    flex-grow: 1;
+}
+
+    .event-features li {
+        margin-bottom: 15px;
+        font-size: 13px;
+        text-transform: uppercase;
+    }
+
+/* 5. Кнопка */
+.booking-btn {
+    background-color: var(--accent-yellow);
+    color: #000;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    font-family: var(--font-accent);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+    .booking-btn:hover {
+        background-color: #ffd700;
+        transform: translateY(-2px);
+    }
+
+.booking-card {
+    display: flex;
+    background-color: #1f2125;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 40px;
+}
+
+.booking-image-side {
+    flex: 1;
+    min-height: 500px;
+}
+
+    .booking-image-side img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.booking-form-side {
+    flex: 1.2;
+    padding: 60px;
+    background-color: #1f2125;
+}
+
+
+/*бронирование*/
+.step-number {
+    display: block;
+    font-size: 18px;
+    font-family: var(--font-accent);
+    margin-bottom: 30px;
+}
+
+.booking-select {
+    width: 100%;
+    padding: 12px;
+    background: #111; /* Темный фон */
+    color: #fff; /* Белый текст */
+    border: 1px solid #333;
+    border-radius: 8px;
+    font-size: 16px;
+    appearance: none; /* Убираем стандартную стрелку браузера */
+    cursor: pointer;
+    outline: none;
+}
+    /* Чтобы на мобильных и в Chrome выпадающий список был темным */
+    .booking-select option {
+        background-color: #1a1b1e; /* Темный фон списка */
+        color: #ffffff; /* Белый текст */
+        padding: 10px;
+    }
+
+/* Добавим свою иконку стрелочки, если нужно (опционально) */
+.input-group {
+    position: relative;
+}
+    .input-group::after {
+        content: '▼';
+        font-size: 12px;
+        color: #ffcc00;
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+.counter-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #111;
+    padding: 5px 10px;
+    border-radius: 30px;
+    border: 1px solid #333;
+}
+
+    .counter-box button {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%; /* Делаем круглыми */
+        border: 2px solid #f5ff00; /* Желтый контур */
+        background: transparent;
+        color: #ffcc00;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        align-items: center; /* Центровка по вертикали */
+        justify-content: center; /* Центровка по горизонтали */
+        transition: 0.3s;
+        line-height: 1; /* Чтобы плюс/минус не сползали */
+        padding: 0;
+    }
+        .counter-box button:hover {
+            background: #ffcc00;
+            color: #000;
+        }
+
+.count-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    min-width: 20px;
+    text-align: center;
+}
+.duration-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+    .duration-btns button {
+        background: #2a2d32;
+        border: 1px solid #444;
+        color: #fff;
+        padding: 12px;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+
+        .duration-btns button.active {
+            background-color: var(--accent-yellow);
+            color: #000;
+            border-color: var(--accent-yellow);
+        }
+
+.booking-next-btn {
+    margin-top: 40px;
+    padding: 15px 60px;
+    background-color: #555; /* По умолчанию серый */
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    float: right;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+    .booking-next-btn:not(:disabled) {
+        background-color: #f5ff00; /* Или сделать темным как на макете */
+        color: #000;
+    }
+/* Контейнер 2-го шага */
+.calendar-time-container {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.calendar-wrapper {
+    flex: 1.5;
+}
+
+.time-slots-wrapper {
+    flex: 1;
+}
+
+.time-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.time-btn {
+    background: #111;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    .time-btn.active {
+        background: #ffcc00;
+        color: #000;
+        border-color: #ffcc00;
+        font-weight: bold;
+    }
+
+    .time-btn:hover:not(.active) {
+        border-color: #ffcc00;
+    }
+
+
+    .time-btn.past {
+        opacity: 0.4;
+        cursor: not-allowed;
+        background: #333 !important;
+        text-decoration: line-through;
+        color: #666;
+    }
+
+.date-label {
+    display: block;
+    color: #ffd700; /* Золотистый цвет под стиль Elonium */
+    font-size: 14px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.booking-date-input {
+    background: #111;
+    border: 1px solid #333;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    color-scheme: dark; /* Важно: делает иконку календаря в браузере светлой */
+    cursor: pointer;
+}
+
+    .booking-date-input:focus {
+        border-color: #ffd700;
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+    }
+
+
+/* Футер с кнопками */
+/* Контейнер для кнопок внизу формы */
+.buttons-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Раскидывает кнопки по краям */
+    margin-top: 30px;
+    gap: 20px;
+}
+
+/* Стиль ссылки/кнопки НАЗАД */
+.back-link {
+    background: transparent;
+    border: none;
+    outline:none;
+    color: #888; /* Серый цвет, чтобы не спорить с основной кнопкой */
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+    padding: 10px 0;
+    position: relative;
+}
+
+    /* Эффект при наведении на НАЗАД */
+    .back-link:hover {
+        color: #fff;
+        background:transparent;
+        border:none
+    }
+
+    /* Маленькая декоративная линия под НАЗАД (опционально) */
+    .back-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 1px;
+        bottom: 5px;
+        left: 0;
+        background-color: #ffcc00;
+        transition: 0.3s;
+    }
+
+    .back-link:hover::after {
+        width: 100%;
+    }
+
+/* Чтобы кнопка "Далее" не съедала всё место */
+.booking-next-btn, .booking-finish-btn {
+    flex-grow: 1; /* Кнопка действия занимает оставшееся место */
+    max-width: 250px;
+}
+
+/* Состояние Disabled для кнопок */
+button:disabled {
+    filter: grayscale(1);
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+    .input-field.full-width {
+        grid-column: span 2;
+    }
+
+    .input-field label {
+        font-size: 12px;
+        color: #888;
+        letter-spacing: 1px;
+    }
+
+    .input-field input,
+    .input-field textarea {
+        background: #1a1b1e;
+        border: 1px solid #333;
+        padding: 15px;
+        color: white;
+        border-radius: 4px;
+        font-family: inherit;
+        outline: none;
+    }
+
+        .input-field input:focus,
+        .input-field textarea:focus {
+            border-color: var(--accent-yellow);
+        }
+
+    .input-field textarea {
+        height: 100px;
+        resize: none;
+    }
+
+.rules-checkbox {
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #ccc;
+}
+
+    .rules-checkbox input {
+        accent-color: var(--accent-yellow);
+        width: 18px;
+        height: 18px;
+    }
+
+.booking-finish-btn {
+    background-color: var(--accent-yellow);
+    color: #000;
+    border: none;
+    padding: 15px 40px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+    .booking-finish-btn:disabled {
+        background-color: #444;
+        color: #888;
+        cursor: not-allowed;
+    }
+.time-btn.occupied {
+    background-color: #2a2a2a !important;
+    color: #555 !important;
+    border: 1px solid #444;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+    .time-btn.occupied:hover {
+        box-shadow: none;
+        transform: none;
+    }
+
+.error-text {
+    color: #ff4444;
+    font-size: 11px;
+    margin-top: 4px;
+    display: block;
+    text-transform: uppercase; /* В стиле твоего сайта */
+}
+
+.news-container {
+    padding: 80px 10%;
+    background-color: #1a1d21; /* Основной фон блока */
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.news-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.news-grid {
+    display: flex; /* Меняем grid на flex */
+    gap: 30px;
+    overflow-x: auto; /* Включаем горизонтальный скролл */
+    padding-bottom: 20px; /* Отступ снизу для полосы прокрутки */
+    scroll-behavior: smooth; /* Плавный скролл */
+    /* Скрываем стандартный некрасивый скроллбар (опционально) */
+    -ms-overflow-style: none; /* IE и Edge */
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: #ffcc00 transparent; /* Цвет скролла для Firefox */
+}
+    .news-grid::-webkit-scrollbar {
+        height: 4px; /* Высота горизонтального скролла */
+    }
+    .news-grid::-webkit-scrollbar-thumb {
+        background: #ffcc00; /* Цвет "ползунка" */
+        border-radius: 10px;
+    }
+
+    .news-grid::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+.news-card {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    flex: 0 0 320px;
+}
+
+    .news-card:hover {
+        transform: translateY(-5px);
+    }
+
+.news-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+    .news-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.news-date {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(45, 45, 45, 0.8);
+    color: #aaa;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 2px;
+}
+
+.news-info h3 {
+    font-size: 18px;
+    margin: 0 0 10px 0;
+    font-weight: 600;
+}
+
+.news-info p {
+    font-size: 14px;
+    color: #888; /* Серый текст как на макете */
+    line-height: 1.6;
+}
+.cta-section {
+    position: relative;
+    width: 100%;
+    min-height: 500px; /* Высота блока */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 100px 0; /* Отступ сверху и снизу от других блоков */
+}
+
+.cta-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Затемнение: сверху чуть светлее, снизу плотный черный под цвет фона сайта */
+    background: linear-gradient(180deg, rgba(16, 16, 16, 0.8) 0%, #101010 50%, #101010 100%);
+    z-index: 1;
+}
+
+.cta-container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px; /* Ограничиваем ширину текста */
+    padding: 0 40px; /* Отступы по бокам для мобилок */
+}
+
+.cta-title {
+    font-family: var(--font-accent);
+    color: var(--text-white);
+    font-size: 56px; /* Крупный заголовок */
+    line-height: 1.1;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+}
+
+.cta-description {
+    font-family: var(--font-main);
+    color: var(--text-gray);
+    font-size: 20px;
+    margin-bottom: 48px; /* Большой отступ до кнопки */
+    line-height: 1.6;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Стилизация желтой кнопки конкретно для этого блока */
+.cta-btn-large {
+    background-color: var(--accent-yellow) !important;
+    color: #000 !important;
+    padding: 20px 60px !important; /* Увеличенные отступы внутри кнопки */
+    font-size: 16px !important;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+    .cta-btn-large:hover {
+        transform: scale(1.05) translateY(-3px);
+        box-shadow: 0 10px 30px rgba(245, 255, 0, 0.3); /* Желтое свечение при наведении */
+    }
+
+.footer {
+    background-color: #0a0a0a; /* Очень темный фон как на картинке */
+    padding: 60px 80px 30px 80px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-family: var(--font-main);
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    /* 1-я колонка в два раза шире остальных */
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+}
+
+.footer-section h3,
+.footer-section h4 {
+    font-family: var(--font-accent);
+    color: var(--text-white);
+    font-size: 14px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* Стили для реквизитов */
+.requisites-text {
+    font-size: 11px;
+    color: var(--text-gray);
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+
+    .requisites-text p {
+        margin-bottom: 4px;
+    }
+.footer-section {
+    display: flex;
+    flex-direction: column;
+}
+
+    .footer-section.requisites {
+        text-align: left;
+        align-items: flex-start;
+    }
+
+/* Стили для ссылок */
+    .footer-section ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        .footer-section ul li a {
+            display: block; /* Чтобы область клика была удобной */
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 12px;
+            transition: color 0.2s;
+        }
+
+            .footer-section ul li a:hover {
+                color: var(--accent-yellow);
+            }
+    .footer-section.requisites {
+        text-align: left;
+        align-items: flex-start;
+    }
+/* Рейтинг Яндекса */
+.yandex-rating {
+    margin-top: 25px;
+}
+
+    .yandex-rating img {
+        height: 45px;
+        border-radius: 4px;
+    }
+
+/* Нижняя полоса */
+.footer-bottom {
+    margin-top: 60px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+    .footer-bottom p {
+        font-size: 12px;
+        color: var(--text-gray);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+/* ============================================================= */
+/* ====================== АДАПТИВНОСТЬ ====================== */
+/* ============================================================= */
+
+@media (max-width: 1200px) {
+    .navbar {
+        padding: 18px 40px;
+    }
+
+    .grid-container,
+    .prices-grid {
+        padding: 0 40px;
+    }
+}
+
+@media (max-width: 992px) {
+    .navbar {
+        padding: 15px 30px;
+    }
+
+    .nav-links {
+        gap: 25px;
+    }
+
+    .hero-title {
+        font-size: 42px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .events-flex-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .footer-container {
+        grid-template-columns: 2fr 1fr;
+        gap: 50px;
+    }
+}
+
+/* ==================== ПЛАНШЕТ ==================== */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .logo-image {
+        height: 60px;
+    }
+
+    .nav-links {
+        display: none; /* Можно позже добавить мобильное меню */
+    }
+
+    .hero-title {
+        font-size: 36px;
+    }
+
+    .hero-subtitle {
+        font-size: 15px;
+        margin-bottom: 40px;
+    }
+
+    .main-hero-btn {
+        padding: 14px 36px;
+        font-size: 15px;
+    }
+
+  
+
+    .price-tabs,
+    .price-toggle-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .prices-grid,
+    .event-promo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .game-card {
+        width: 260px;
+    }
+
+    .booking-form-side {
+        padding: 40px 30px;
+    }
+
+    .footer {
+        padding: 50px 20px 30px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+}
+
+/* ==================== МОБИЛЬНЫЕ ==================== */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 12px 15px;
+    }
+
+    .hero-section {
+        height: 90vh;
+        min-height: 600px;
+    }
+
+    .hero-title {
+        font-size: 32px;
+        line-height: 1.15;
+    }
+
+    .hero-subtitle {
+        font-size: 14px;
+    }
+
+    .grid-container,
+    .services-grid {
+        padding: 0 15px;
+        gap: 15px;
+    }
+
+    .service-item {
+        padding: 30px 20px;
+        min-height: auto;
+    }
+
+    .prices-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .event-promo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-card {
+        width: 220px;
+    }
+
+    .news-grid .news-card {
+        flex: 0 0 280px;
+    }
+
+    .cta-title {
+        font-size: 42px;
+    }
+
+    .cta-description {
+        font-size: 17px;
+    }
+
+    .booking-form-side {
+        padding: 30px 20px;
+    }
+
+    .calendar-time-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .time-grid {
+        grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    }
+}
+
+/* Дополнительные мелкие улучшения */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    section {
+        margin-bottom: 40px;
+    }
+
+    .games-scroll-container {
+        gap: 15px;
+        padding: 0 15px;
+    }
+
+    .news-container {
+        padding: 60px 15px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+    }
+
+    .service-item {
+        padding: 35px 25px;
+        min-height: auto;
+    }
+
+    .services-main-title {
+        font-size: 28px;
+        margin-bottom: 40px;
+    }
+}
+
+@media (max-width: 992px) {
+    .booking-card {
+        display: block; /* меняем flex на block */
+    }
+
+    .booking-image-side {
+        display: none; /* скрываем фото */
+    }
+
+    .booking-form-side {
+        flex: none;
+        width: 100%;
+        padding: 50px 30px;
+    }
+}
+
+/* Дополнительная адаптация для маленьких экранов */
+@media (max-width: 480px) {
+    .booking-form-side {
+        padding: 40px 20px;
+    }
+}
+/* ====================== БУРГЕР-МЕНЮ И МОБИЛЬНАЯ АДАПТИВНОСТЬ ====================== */
+
+/* Кнопка бургера */
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 34px;
+    height: 26px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1100;
+}
+
+.burger-line {
+    width: 100%;
+    height: 3.5px;
+    background-color: var(--text-white);
+    border-radius: 3px;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.burger-menu.open .burger-line:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.burger-menu.open .burger-line:nth-child(2) {
+    opacity: 0;
+    transform: translateX(10px);
+}
+
+.burger-menu.open .burger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Мобильное меню */
+.mobile-menu {
+    display: none;
+    position: fixed;
+    top: 78px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 78px);
+    background-color: #1e1f24;
+    padding: 40px 25px 60px;
+    transform: translateY(-20px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 999;
+    overflow-y: auto;
+}
+
+    .mobile-menu.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+/* Ссылки мобильного меню */
+.mobile-nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 40px 0;
+}
+
+    .mobile-nav-links li {
+        margin-bottom: 28px;
+    }
+
+    .mobile-nav-links a {
+        color: var(--text-white);
+        font-family: var(--font-accent);
+        font-size: 18px;
+        text-decoration: none;
+        letter-spacing: 0.8px;
+    }
+
+        .mobile-nav-links a:hover {
+            color: var(--accent-yellow);
+        }
+
+/* Выпадашка "О НАС" */
+.mobile-dropdown-header {
+    color: var(--text-white);
+    font-family: var(--font-accent);
+    font-size: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.mobile-dropdown-menu {
+    list-style: none;
+    padding: 15px 0 0 15px;
+    margin: 0;
+}
+
+    .mobile-dropdown-menu li {
+        margin-bottom: 22px;
+    }
+
+    .mobile-dropdown-menu a {
+        font-size: 16px;
+        color: #b0b0b0;
+    }
+
+        .mobile-dropdown-menu a:hover {
+            color: var(--accent-yellow);
+        }
+
+/* Соцсети внутри меню */
+.mobile-social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 45px 0 35px 0;
+}
+
+    .mobile-social-icons a {
+        color: white;
+        font-size: 26px;
+        width: 52px;
+        height: 52px;
+        border: 2px solid rgba(255,255,255,0.7);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+        .mobile-social-icons a:hover {
+            border-color: var(--accent-yellow);
+            color: var(--accent-yellow);
+            transform: scale(1.1);
+        }
+
+/* Кнопка бронирования в меню */
+.mobile-book-btn .yellow-btn {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 15px;
+}
+
+/* ====================== АДАПТИВ ====================== */
+
+@media (max-width: 992px) {
+    .desktop-nav {
+        display: none;
+    }
+
+    .social-icons {
+        display: none;
+    }
+
+    .burger-menu {
+        display: flex;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .logo-image {
+        height: 62px;
+    }
+
+    .nav-right {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mobile-menu {
+        padding: 35px 20px 50px;
+    }
+
+    .mobile-nav-links a {
+        font-size: 17px;
+    }
+
+    .mobile-dropdown-header {
+        font-size: 17px;
+    }
+
+    .mobile-social-icons {
+        gap: 20px;
+        margin: 40px 0 30px 0;
+    }
+
+        .mobile-social-icons a {
+            width: 48px;
+            height: 48px;
+            font-size: 24px;
+        }
+}
+/* Скрываем кнопку "ЗАБРОНИРОВАТЬ" на мобильных и планшетах */
+.desktop-book-btn {
+    display: block;
+}
+
+@media (max-width: 992px) {
+    .desktop-book-btn {
+        display: none;
+    }
+
+    /* Делаем бургер чуть крупнее и удобнее */
+    .burger-menu {
+        width: 34px;
+        height: 26px;
+    }
+
+    .nav-right {
+        gap: 12px;
+    }
+}

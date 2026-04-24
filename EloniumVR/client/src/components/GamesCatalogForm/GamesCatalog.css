@@ -1,0 +1,262 @@
+﻿.catalog-page {
+    background: #0a0a0a;
+    padding-top: 140px;
+    padding-bottom: 100px;
+    min-height: 100vh;
+}
+.content-wrapper {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px; /* ← это основной отступ */
+    box-sizing: border-box;
+}
+
+/* Фильтры */
+.filters-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 40px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    background: #111;
+    border: 1px solid #222;
+    padding: 12px 20px;
+    color: #fff;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 250px;
+}
+
+.filter-select {
+    background: #111;
+    border: 1px solid #222;
+    padding: 12px;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    min-width: 150px;
+}
+
+/* Сетка игр */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 в ряд */
+    gap: 30px;
+}
+
+.game-card-link {
+    text-decoration: none;
+    color: inherit; /* Чтобы текст оставался белым/стандартным */
+    display: block;
+}
+
+.game-card {
+    background: #111;
+    border: 1px solid #1a1a1a;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+    .game-card:hover {
+        transform: translateY(-10px);
+        
+    }
+
+.game-image-container {
+    position: relative;
+    width: 100%;
+    height:auto;
+    aspect-ratio:1/1;
+    overflow:hidden;
+ 
+}
+
+    .game-image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display:block;
+    }
+
+.game-players-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(0,0,0,0.8);
+    color: #f5ff00;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border: 1px solid #f5ff00;
+}
+
+.game-info {
+    padding: 20px;
+}
+
+    .game-info h3 {
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+    }
+
+    .game-info p {
+        color: #888;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        height: 40px; /* Чтобы описание не ломало сетку */
+        overflow: hidden;
+    }
+
+.game-tags {
+    margin-top: 15px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.genre-tag {
+    font-size: 0.7rem;
+    background: #222;
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: #aaa;
+    text-transform: uppercase;
+}
+
+/* Пагинация */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 60px;
+}
+
+.page-btn {
+    background: #111;
+    border: 1px solid #222;
+    color: #fff;
+    width: 45px;
+    height: 45px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+    .page-btn.active {
+        background: #f5ff00;
+        color: #000;
+        border-color: #f5ff00;
+        font-weight: bold;
+    }
+
+
+/* ====================== АДАПТИВНОСТЬ ====================== */
+
+@media (max-width: 1200px) {
+    .games-grid {
+        gap: 25px;
+    }
+}
+
+@media (max-width: 992px) {
+
+    /*.content-wrapper {
+        padding: 0 15px !important;*/ /* уменьшаем боковые отступы */
+    /*}
+
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr);*/ /* ← 2 карточки в строку */
+        /*gap: 16px;
+    }
+
+    .game-image-container {
+        aspect-ratio: 16 / 9;*/ /* более широкое соотношение — меньше обрезается */
+    /*}
+
+    .game-card {
+        border-radius: 12px;
+    }
+
+    .game-info {
+        padding: 15px;
+    }
+
+        .game-info h3 {
+            font-size: 1.1rem;
+        }
+        .game-info p {
+            font-size: 0.85rem;
+            height: 40px;
+        }*/
+
+    /* Фильтры */
+    .filters-container {
+        gap: 12px;
+        margin-bottom: 50px;
+    }
+
+    .search-input {
+        min-width: 100%;
+        padding: 13px 16px;
+    }
+
+    .filter-select {
+        min-width: 48%;
+        flex: 1;
+    }
+}
+
+/* Специально для мобильных телефонов */
+@media (max-width: 576px) {
+    .catalog-page {
+        padding-top: 100px; /* Уменьшаем верхний отступ на мобилках */
+    }
+
+    .content-wrapper {
+        padding: 0 10px !important; /* Еще меньше отступы по бокам */
+    }
+
+    .games-grid {
+        /* Если хочешь оставить 2 в ряд, уменьшаем gap */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    /* Чтобы карточки точно не вылезали, гарантируем box-sizing */
+    .game-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .game-info h3 {
+        font-size: 0.95rem; /* Уменьшаем шрифт заголовка */
+        margin-bottom: 5px;
+    }
+
+    .game-info p {
+        display: none; /* Скрываем описание на мобилках, чтобы сэкономить место */
+    }
+
+    .game-tags {
+        display: none; /* Тоже можно скрыть теги для компактности */
+    }
+
+    .game-info {
+        padding: 10px;
+    }
+}
+
+/* Если экран совсем узкий (iPhone SE и т.д.), лучше сделать 1 в ряд */
+@media (max-width: 380px) {
+    .games-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}

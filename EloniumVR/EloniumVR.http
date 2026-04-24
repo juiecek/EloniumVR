@@ -1,0 +1,6 @@
+@EloniumVR_HostAddress = http://localhost:5261
+
+GET {{EloniumVR_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

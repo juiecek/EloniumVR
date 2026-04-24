@@ -1,0 +1,127 @@
+﻿.history-page {
+    padding: 140px 0 80px;
+    background-color: #0f1012; /* Глубокий темный фон */
+    color: #fff;
+}
+
+.history-row {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: 100px;
+}
+
+    /* Магия чередования: в блоках с этим классом меняем местами контент */
+    .history-row.reverse {
+        flex-direction: row-reverse;
+    }
+
+.history-text {
+    flex: 1;
+}
+
+    .history-text h2 {
+        font-size: 32px;
+        color: #f5ff00;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .history-text p {
+        font-size: 18px;
+        line-height: 1.7;
+        color: #ccc;
+        margin-bottom: 15px;
+    }
+
+.history-image {
+    flex: 1;
+}
+
+    .history-image img {
+        width: 100%;
+        border-radius: 20px;
+        filter: grayscale(20%); /* Немного стиля */
+        transition: 0.5s;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+        .history-image img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.02);
+        }
+
+/* Стили для блока во всю ширину */
+.history-full-width {
+    margin-top: 50px;
+    padding: 60px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 30px;
+    border: 1px solid rgba(245, 255, 0, 0.1);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 30px;
+    color: #f5ff00;
+    line-height: 1.2; /* ← Добавлено */
+    word-break: break-word;
+}
+
+.full-text-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 19px;
+    line-height: 1.8;
+    color: #bbb;
+}
+
+/* --- АДАПТИВ --- */
+@media (max-width: 992px) {
+    .history-row,
+    .history-row.reverse {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .history-text h2 {
+        font-size: 28px;
+    }
+
+    .history-full-width {
+        padding: 40px 20px;
+    }
+
+    .section-title {
+        font-size: 32px; /* ← Уменьшили размер на планшетах */
+    }
+}
+
+@media (max-width: 768px) {
+    .history-page {
+        padding: 120px 0 60px;
+    }
+
+    .section-title {
+        font-size: 28px; /* ← Ещё меньше на мобильных */
+        padding: 0 10px;
+    }
+
+    .full-text-content {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 26px;
+    }
+
+    .history-full-width {
+        padding: 35px 15px;
+    }
+}

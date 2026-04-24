@@ -1,0 +1,221 @@
+﻿/* --- ОСНОВНАЯ СТРАНИЦА ЦЕН --- */
+.pr-page-wrapper {
+    width: 100%;
+    background: #0a0a0a;
+    padding-top: 140px;
+    padding-bottom: 100px;
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* --- НАВИГАЦИЯ (ТАБЫ) --- */
+.pr-tabs-navbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 60px;
+    border-bottom: 1px solid #1a1a1a;
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.pr-tab-btn {
+    background: transparent;
+    border: none;
+    color: #555;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 10px 25px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+    .pr-tab-btn:hover {
+        color: #999;
+    }
+
+    .pr-tab-btn.active {
+        color: #f5ff00;
+    }
+
+        .pr-tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -11px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #f5ff00;
+            box-shadow: 0 0 10px rgba(245, 255, 0, 0.5);
+        }
+
+/* --- КОНТЕЙНЕР КОНТЕНТА --- */
+.pr-display-flex {
+    display: flex;
+    gap: 80px;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.pr-info-column {
+    flex: 1.2;
+}
+
+.pr-image-column {
+    flex: 1;
+    position: sticky;
+    top: 150px;
+}
+
+/* --- ТЕКСТОВОЕ ОПИСАНИЕ --- */
+.pr-title-main {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.pr-description-text {
+    color: #888;
+    line-height: 1.7;
+    margin-bottom: 50px;
+    font-size: 1.1rem;
+    max-width: 600px;
+}
+
+/* --- КАРТОЧКИ ЦЕН --- */
+.pr-price-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.pr-price-item {
+    background: #111;
+    border: 1px solid #1a1a1a;
+    padding: 25px 35px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+    .pr-price-item:hover {
+        background: #151515;
+        border-color: #333;
+        transform: translateX(10px);
+    }
+
+.pr-highlight-card {
+    border-color: #222;
+    background: linear-gradient(90deg, #111 0%, #161616 100%);
+}
+
+.pr-card-label h4 {
+    margin: 0 0 5px 0;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.pr-card-label span {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.pr-price-value {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #f5ff00;
+}
+
+/* --- FEATURES --- */
+.pr-features-box {
+    margin-bottom: 50px;
+    padding-left: 5px;
+}
+
+    .pr-features-box h3 {
+        font-size: 0.9rem;
+        color: #444;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+
+.pr-features-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+    .pr-features-list li {
+        color: #999;
+        font-size: 0.95rem;
+        position: relative;
+        padding-left: 20px;
+    }
+
+        .pr-features-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            background: #f5ff00;
+            border-radius: 50%;
+        }
+
+.pr-image-column img {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+    border-radius: 25px;
+    border: 1px solid #1a1a1a;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.pr-fade-in {
+    animation: prFadeInImg 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes prFadeInImg {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* АДАПТИВНОСТЬ */
+@media (max-width: 992px) {
+    .pr-display-flex {
+        flex-direction: column-reverse;
+    }
+
+    .pr-image-column {
+        position: static;
+        width: 100%;
+    }
+
+        .pr-image-column img {
+            height: 350px;
+        }
+
+    .pr-features-list {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,343 @@
+﻿/* --- ОСНОВНАЯ СТРАНИЦА --- */
+.events-page {
+    width: 100%;
+    background: #0a0a0a;
+    margin: 0;
+    padding-top: 140px;
+    padding-bottom: 80px;
+    overflow-x: hidden;
+    color: #fff;
+    font-family: sans-serif; /* Замени на свой шрифт, если нужно */
+}
+
+/* Контейнер для заголовка (выравнивание по левому краю сайта) */
+.content-wrapper {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    box-sizing: border-box;
+}
+
+/* --- ЗАГОЛОВОК С ЖЕЛТОЙ ЛИНИЕЙ (СЛЕВА) --- */
+.events-title {
+    font-size: 3.5rem;
+    color: #fff;
+    text-align: left;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin: 0 0 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+    /* Короткая желтая линия под заголовком */
+    .events-title span {
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: #f5ff00;
+    }
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #888;
+    text-align: left;
+    margin-bottom: 60px;
+    max-width: 800px;
+}
+
+/* --- ОГРАНИЧЕНИЕ ШИРИНЫ КОНТЕНТА (ЦЕНТРИРОВАНИЕ) --- */
+.events-intro,
+.tariffs-title,
+.tariffs-grid,
+.features-grid {
+    max-width: 1100px; /* Чтобы блоки не были слишком широкими */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+    .events-intro p {
+        text-align: center;
+        color: #bbb;
+        font-size: 1.2rem;
+        line-height: 1.6;
+        margin-bottom: 40px;
+    }
+
+/* --- СЕТКА ПРЕИМУЩЕСТВ (3 В РЯД) --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 80px;
+}
+
+.feature-card {
+    background: #111;
+    padding: 40px 25px;
+    border-radius: 20px;
+    border: 1px solid #1a1a1a;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .feature-card h3 {
+        color: #f5ff00;
+        margin-bottom: 15px;
+        font-size: 1.4rem;
+        text-transform: uppercase;
+    }
+
+    .feature-card p {
+        color: #999;
+        font-size: 0.95rem;
+    }
+
+/* --- СЛАЙДЕР (НА ВСЮ ШИРИНУ) --- */
+.slider-section {
+    margin: 80px 0;
+    width: 100%;
+}
+
+.photo-slider {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 20px 0;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+    .photo-slider::-webkit-scrollbar {
+        display: none;
+    }
+
+.slide {
+    flex: 0 0 75%;
+    scroll-snap-align: center;
+}
+
+    .slide img {
+        width: 100%;
+        height: auto; /* ← Важно! Убираем фиксированную высоту */
+        max-height: 620px; /* ограничиваем максимальную высоту */
+        object-fit: cover;
+        border-radius: 30px;
+        border: 1px solid #222;
+        aspect-ratio: 16 / 9; /* ← Добавлено: сохраняем пропорции 16:9 */
+    }
+
+/* --- БЛОК СО СКИДКОЙ (СТИЛЬНЫЙ МИНИМАЛИЗМ) --- */
+.promo-banner {
+    background: #0f0f0f;
+    border: 1px dashed #333; /* Пунктирная рамка */
+    padding: 50px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 100px !important;
+    margin-bottom: 100px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 1000px;
+    position: relative;
+}
+
+    /* Желтый акцентный край */
+    .promo-banner::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 5px;
+        height: 100%;
+        background: #f5ff00;
+    }
+
+.promo-badge {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #f5ff00;
+    letter-spacing: -1px;
+}
+
+.promo-text {
+    font-size: 1.1rem;
+    color: #fff;
+    max-width: 500px;
+    text-align: right;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.4;
+}
+
+/* --- ТАРИФЫ --- */
+.tariffs-title {
+    text-align: center;
+    font-size: 2.8rem;
+    margin-top: 0;
+    margin-bottom: 60px;
+    text-transform: uppercase;
+    font-weight: 900;
+}
+
+.tariffs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin-bottom: 100px;
+}
+
+.tariff-card {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 20px;
+    padding: 45px 35px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s ease;
+}
+
+    .tariff-card:hover {
+        border-color: #f5ff00;
+    }
+
+.tariff-header h3 {
+    color: #f5ff00;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.tariff-header p {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.tariff-list {
+    list-style: none;
+    padding: 0;
+    margin: 30px 0;
+    flex-grow: 1;
+}
+
+    .tariff-list li {
+        padding: 12px 0;
+        border-bottom: 1px solid #1a1a1a;
+        color: #ccc;
+        font-size: 0.95rem;
+    }
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+    .price-row strong {
+        font-size: 1.3rem;
+        color: #fff;
+    }
+
+.extra-info {
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+/* --- КНОПКА ЗАПИСИ (МЕНЕЕ БРОСКАЯ) --- */
+.book-btn-event {
+    width: 100%;
+    padding: 18px;
+    background: transparent;
+    border: 1px solid #333; /* Почти незаметная рамка */
+    color: #aaa;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    .book-btn-event:hover {
+        border-color: #f5ff00;
+        color: #f5ff00;
+        background: rgba(245, 255, 0, 0.05);
+    }
+
+/* --- АДАПТИВНОСТЬ --- */
+@media (max-width: 992px) {
+    .promo-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .promo-text {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    
+}
+
+@media (max-width: 768px) {
+    .events-title {
+        font-size: 2.5rem;
+    }
+
+    .content-wrapper {
+        padding: 0 20px;
+    }
+
+    .events-page {
+        padding-top: 100px;
+    }
+}
+@media (max-width: 1200px) {
+    .slide {
+        flex: 0 0 85%;
+    }
+}
+
+@media (max-width: 992px) {
+    .slide {
+        flex: 0 0 92%;
+    }
+
+        .slide img {
+            max-height: 520px;
+            border-radius: 24px;
+        }
+}
+
+@media (max-width: 768px) {
+    .slide {
+        flex: 0 0 95%;
+    }
+
+        .slide img {
+            max-height: 420px; /* уменьшаем высоту на планшетах */
+            border-radius: 20px;
+        }
+}
+
+@media (max-width: 480px) {
+    .slide {
+        flex: 0 0 100%; /* почти на всю ширину экрана */
+    }
+
+        .slide img {
+            max-height: 360px; /* ещё меньше на телефонах */
+            border-radius: 18px;
+        }
+}

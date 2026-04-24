@@ -1,0 +1,114 @@
+﻿.game-detail-page {
+    background: #0a0a0a;
+    padding-top: 140px;
+    padding-bottom: 100px;
+    color: #fff;
+    min-height: 100vh;
+}
+
+.back-btn {
+    background: transparent;
+    border: none;
+    color: #555;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 30px;
+    transition: color 0.3s;
+}
+
+    .back-btn:hover {
+        color: #f5ff00;
+    }
+
+.game-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.main-game-img {
+    width: 100%;
+    border-radius: 20px;
+    border: 1px solid #1a1a1a;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.game-title-large {
+    font-size: 3.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    line-height: 1;
+}
+
+.game-meta-row {
+    margin-bottom: 20px;
+    color: #888;
+    font-size: 1.1rem;
+}
+
+.meta-item {
+    margin-right: 25px;
+}
+
+    .meta-item strong {
+        color: #f5ff00;
+    }
+
+.game-platforms {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.platform-badge {
+    background: #f5ff00;
+    color: #000;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.description-section h3 {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    color: #444;
+}
+
+.description-section p {
+    line-height: 1.8;
+    color: #ccc;
+    font-size: 1.1rem;
+    white-space: pre-line; /* Сохраняет переносы строк из БД */
+}
+
+.detail-game-btn {
+    margin-top: 50px;
+    width: 100%;
+    padding: 20px;
+}
+.yellow-game-btn {
+    background-color: var(--accent-yellow);
+    color: #000;
+    border: none;
+    padding: 12px 24px;
+    font-family: var(--font-accent);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+@media (max-width: 992px) {
+    .game-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-title-large {
+        font-size: 2.5rem;
+    }
+}

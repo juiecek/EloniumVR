@@ -1,0 +1,440 @@
+﻿.admin-page {
+    background: #0a0a0a;
+    min-height: 100vh;
+    padding: 40px;
+    color: #fff;
+    font-family: 'Exo 2', sans-serif;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ffcc00;
+    padding-bottom: 20px;
+}
+
+.gold {
+    color: #ffcc00;
+}
+
+.table-container {
+    background: #141414;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+    .admin-table th {
+        background: #1a1a1a;
+        padding: 15px;
+        color: #ffcc00;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+    }
+
+    .admin-table td {
+        padding: 15px;
+        border-bottom: 1px solid #222;
+    }
+
+    .admin-table tr:hover {
+        background: #1d1d1d;
+    }
+
+.client-name {
+    font-weight: bold;
+}
+
+.comment {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.email-sub {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    background: #333;
+}
+
+    .status-badge.new {
+        background: #ffcc00;
+        color: #000;
+    }
+
+.btn-delete {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+    color: #fff;
+}
+
+    .btn-delete:hover {
+        transform: scale(1.2);
+    }
+
+/* Основной контейнер дашборда */
+.admin-dashboard {
+    display: flex;
+    min-height: 100vh;
+    background-color: #0a0a0a;
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Боковая панель */
+.admin-sidebar {
+    width: 250px;
+    background-color: #141414;
+    padding: 20px;
+    border-right: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+    .admin-sidebar h2 {
+        color: #ffcc00;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .admin-sidebar button {
+        background: transparent;
+        border: 1px solid #333;
+        color: #ccc;
+        padding: 12px;
+        cursor: pointer;
+        text-align: left;
+        border-radius: 4px;
+        transition: 0.3s;
+    }
+
+        .admin-sidebar button:hover,
+        .admin-sidebar button.active {
+            background: #ffcc00;
+            color: #000;
+            border-color: #ffcc00;
+        }
+
+.logout-btn {
+    margin-top: auto; /* Прижимает кнопку выхода к низу */
+    color: #ff4444 !important;
+    border-color: #552222 !important;
+}
+
+/* Рабочая область */
+.admin-content {
+    flex-grow: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+/* Таблица внутри рабочей области */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #141414;
+}
+
+    .admin-table th, .admin-table td {
+        padding: 15px;
+        border-bottom: 1px solid #333;
+        text-align: left;
+    }
+/* Контейнер для всех тегов в ячейке */
+.tags-container {
+    display: flex;
+    flex-direction: column; /* Жанры сверху, платформы снизу */
+    gap: 8px; /* Расстояние между строками */
+}
+
+/* Общий стиль для всех бейджей */
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-right: 5px; /* Расстояние между бейджами в одной строке */
+    margin-bottom: 2px;
+    text-transform: uppercase;
+}
+
+/* Стиль специально для жанров (Золотистый текст на темном фоне) */
+.badge-genre {
+    background: rgba(255, 204, 0, 0.1);
+    color: #ffcc00;
+    border: 1px solid #ffcc00;
+}
+
+/* Стиль специально для платформ (Белый текст на синеватом фоне) */
+.badge-platform {
+    background: #333;
+    color: #00e5ff;
+    border: 1px solid #00e5ff;
+}
+
+/* Списки (чтобы теги внутри переносились, если их много) */
+.genres-list, .platforms-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.btn-edit {
+    background: #007bff;
+    color: white;
+    margin-right: 5px;
+    border-radius: 4px;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+    .btn-edit:hover {
+        background: #0056b3;
+    }
+.swal-checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* В две колонки */
+    text-align: left;
+    gap: 10px;
+    width: 80%;
+    margin: 10px auto;
+    padding: 10px;
+    background: #222;
+    border-radius: 8px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.swal-checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+    .swal-checkbox-item input {
+        cursor: pointer;
+        width: 16px;
+        height: 16px;
+    }
+
+    .swal-checkbox-item label {
+        cursor: pointer;
+    }
+
+/* --- Стилизация модального окна SweetAlert2 --- */
+
+/* Основной контейнер окна */
+.swal2-popup {
+    background: #141414 !important; /* Цвет как у твоей таблицы */
+    border: 1px solid #333 !important;
+    border-radius: 12px !important;
+    color: #fff !important;
+    font-family: 'Exo 2', sans-serif !important;
+}
+
+/* Заголовок окна */
+.swal2-title {
+    color: #ffcc00 !important; /* Твой золотистый цвет */
+    text-transform: uppercase;
+    font-size: 1.4rem !important;
+    letter-spacing: 1px;
+}
+
+/* Поля ввода (Input, Textarea) */
+.swal2-input, .swal2-textarea, .swal2-select {
+    background: #1a1a1a !important;
+    border: 1px solid #333 !important;
+    color: #fff !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+    transition: border-color 0.3s !important;
+}
+
+    .swal2-input:focus, .swal2-textarea:focus {
+        border-color: #ffcc00 !important; /* Подсветка при фокусе */
+    }
+
+/* Кастомная сетка чекбоксов (уже была у нас, чуть улучшим) */
+.swal-checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: left;
+    gap: 12px;
+    width: 90% !important;
+    margin: 15px auto !important;
+    padding: 15px !important;
+    background: #0d0d0d !important; /* Чуть темнее фона окна */
+    border: 1px solid #222;
+    border-radius: 8px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+    /* Скроллбар для списка чекбоксов */
+    .swal-checkbox-grid::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .swal-checkbox-grid::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 10px;
+    }
+
+/* Кнопки внизу окна */
+.swal2-confirm {
+    background-color: #ffcc00 !important;
+    color: #000 !important;
+    font-weight: bold !important;
+    text-transform: uppercase;
+    padding: 10px 30px !important;
+}
+
+.swal2-cancel {
+    background-color: transparent !important;
+    color: #888 !important;
+    border: 1px solid #333 !important;
+}
+
+.swal2-validation-message {
+    background: #331111 !important;
+    color: #ff4444 !important;
+    border-radius: 4px !important;
+}
+
+/* Текст меток и заголовков внутри HTML */
+.swal2-html-container p,
+.swal2-html-container label {
+    color: #ffcc00;
+    margin-bottom: 5px;
+}
+
+.swal2-html-container input[type="file"] {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* ====================== АДАПТИВНОСТЬ АДМИНКИ ====================== */
+
+@media (max-width: 1024px) {
+    .admin-sidebar {
+        width: 200px; /* Сужаем сайдбар на планшетах */
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-dashboard {
+        flex-direction: column; /* Сайдбар теперь сверху */
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #333;
+        flex-direction: row; /* Кнопки в ряд */
+        overflow-x: auto; /* Скролл кнопок, если не влезают */
+        padding: 10px;
+        gap: 8px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+        .admin-sidebar h2 {
+            display: none; /* Прячем логотип для экономии места */
+        }
+
+        .admin-sidebar button {
+            padding: 8px 15px;
+            white-space: nowrap; /* Чтобы текст кнопок не перенослися */
+            font-size: 0.85rem;
+        }
+
+    .logout-btn {
+        margin-top: 0; /* Убираем прижим к низу */
+        margin-left: auto; /* Прижимаем вправо */
+    }
+
+    .admin-content {
+        padding: 15px;
+    }
+
+    /* Таблица: делаем её прокручиваемой по горизонтали */
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .admin-table {
+        min-width: 600px; /* Гарантируем, что колонки не сплющатся в кашу */
+    }
+
+    /* Сетка чекбоксов в модальном окне */
+    .swal-checkbox-grid {
+        grid-template-columns: 1fr; /* В одну колонку на мобильных */
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-header h1 {
+        font-size: 1.2rem;
+    }
+
+    /* Если данных в таблице слишком много, можно скрыть менее важные колонки */
+    /* Например, скрываем Email, оставляя только Телефон */
+    .email-sub {
+        display: none;
+    }
+
+    .admin-table th, .admin-table td {
+        padding: 10px 8px;
+        font-size: 0.85rem;
+    }
+
+    .btn-edit, .btn-delete {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+
+    /* Делаем статус-бейдж компактнее */
+    .status-badge {
+        padding: 3px 6px;
+        font-size: 0.7rem;
+    }
+}
+
+/* Улучшение для очень длинных текстов в ячейках */
+.admin-table td {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+    /* Снимаем ограничение при наведении или для определенных ячеек, где важен текст */
+    .admin-table td:hover {
+        white-space: normal;
+        overflow: visible;
+        word-break: break-word;
+    }

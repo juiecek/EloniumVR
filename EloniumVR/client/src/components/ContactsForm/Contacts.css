@@ -1,0 +1,176 @@
+﻿.contacts-page {
+    background: #0a0a0a;
+    padding-top: 140px;
+    padding-bottom: 100px;
+    color: #fff;
+    min-height: 100vh;
+}
+
+.contacts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 50px;
+}
+
+/* Левая колонка */
+.contacts-info h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.yellow-text {
+    color: #f5ff00;
+}
+
+.info-details {
+    margin: 40px 0;
+}
+
+.detail-item {
+    margin-bottom: 25px;
+}
+
+    .detail-item strong {
+        display: block;
+        color: #f5ff00;
+        margin-bottom: 5px;
+        font-size: 1.1rem;
+    }
+
+    .detail-item p, .detail-item a {
+        color: #ccc;
+        text-decoration: none;
+        font-size: 1.1rem;
+    }
+
+.highlight-text {
+    color: #f5ff00;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.social-links-section h3 {
+    margin-top: 40px;
+    letter-spacing: 2px;
+}
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+    .social-grid a {
+        background: #111;
+        border: 1px solid #222;
+        padding: 10px;
+        text-align: center;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 0.8rem;
+        transition: all 0.3s;
+    }
+
+        .social-grid a:hover {
+            border-color: #f5ff00;
+            color: #f5ff00;
+        }
+
+/* Правая колонка - Форма */
+.contacts-form-container .form-card {
+    background: #111;
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid #1a1a1a;
+}
+
+.form-card h2 {
+    margin-bottom: 30px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+    .form-group input, .form-group textarea {
+        width: 100%;
+        background: #0a0a0a;
+        border: 1px solid #222;
+        padding: 15px;
+        color: #fff;
+        border-radius: 8px;
+        font-family: inherit;
+    }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #f5ff00;
+        }
+
+.form-card .yellow-btn {
+    width: 100%;
+    padding: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    background: #f5ff00;
+    border: none;
+    border-radius: 8px;
+    transition: transform 0.2s;
+}
+
+    .yellow-btn:hover {
+        transform: scale(1.02);
+    }
+
+@media (max-width: 992px) {
+    .contacts-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+}
+
+
+.map-section {
+    margin-top: 80px;
+}
+
+.map-title {
+    font-size: 2rem;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    position: relative;
+    display: inline-block;
+}
+
+    .map-title span {
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: #f5ff00;
+    }
+
+.map-container {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden; /* Чтобы скруглить углы карты */
+    border: 1px solid #1a1a1a;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    filter: grayscale(0.3) invert(0.9) hue-rotate(180deg) brightness(0.8); /* Трюк для "ночной" темы карты */
+    transition: filter 0.5s ease;
+}
+
+    /* При наведении карта становится цветной */
+    .map-container:hover {
+        filter: grayscale(0) invert(0) hue-rotate(0) brightness(1);
+    }
+
+    .map-container iframe {
+        display: block;
+    }
